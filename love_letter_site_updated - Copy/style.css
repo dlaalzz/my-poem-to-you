@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+:root {
+  --blue: #9bb8d2; --blue-deep: #6e8ba7; --pink: #d9a5b2;
+  --yellow: #e8d18b; --cream: #f7efdf; --ink: #6d5a52;
+}
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  background: radial-gradient(ellipse at 20% 20%, #fff8eb 0, transparent 45%),
+              radial-gradient(ellipse at 80% 75%, #f7e5e2 0, transparent 38%),
+              #f3e8d5;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.paper-grain { position: fixed; inset: 0; pointer-events: none; opacity: .15; z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+.scene { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 18px; position: relative; }
+.scene:before { content: "✧  ♡  ❀  ✦  ♡  ✧"; position: absolute; top: 24px; left: 0; right: 0; text-align: center; color: #b9a17d; letter-spacing: 1.2em; font-size: 18px; }
+.music-note { position: absolute; top: 42px; right: 5%; color: var(--blue-deep); font-size: 20px; }
+.music-note span { font-size: 13px; font-style: italic; }
+.intro { text-align: center; max-width: 720px; transition: opacity .5s, transform .5s; }
+.eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: #a58b75; }
+h1 { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(42px, 7vw, 70px); margin: 12px 0; color: #7896b0; }
+.subtitle { font-style: italic; font-size: 20px; max-width: 450px; margin: 0 auto 30px; line-height: 1.4; }
+.envelope-button { border: 0; background: transparent; cursor: pointer; padding: 20px; perspective: 1000px; }
+.envelope { width: min(390px, 76vw); height: 245px; position: relative; filter: drop-shadow(0 14px 14px #9e897333); transition: transform .3s; }
+.envelope-button:hover .envelope { transform: translateY(-7px) rotate(-1deg); }
+.envelope-back { position: absolute; inset: 0; background: linear-gradient(135deg, #b7cbe0, #8faac6); border: 1px solid #829db8; border-radius: 4px; }
+.letter-peek { position: absolute; width: 82%; height: 88%; left: 9%; bottom: 7%; background: #fff7e9; border: 1px solid #dfcdb0; transition: transform .7s; }
+.envelope-front { position: absolute; inset: 0; background: linear-gradient(145deg, transparent 49.5%, #8ba7c2 50%), linear-gradient(35deg, #a8bfd7 49.5%, transparent 50%); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.flap { position: absolute; inset: 0; background: #c1d1e2; clip-path: polygon(0 0, 100% 0, 50% 62%); transform-origin: top; transition: transform .7s; z-index: 4; border-top: 1px solid #8ea8c0; }
+.seal { position: absolute; z-index: 5; top: 52%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #c68f9e; color: #f9e6dc; font-size: 27px; box-shadow: inset 0 0 0 3px #d8a7b3, 0 2px 4px #6e526044; }
+@keyframes pulse { 50% { opacity: .55; } }
+.initial { position: absolute; top: 12%; left: 7%; z-index: 6; font-family: 'Great Vibes', cursive; font-size: 27px; color: #f9e6dc; transform: rotate(-8deg);}
+.stamp { position: absolute; top: 8%; right: 7%; z-index: 6; width: 58px; height: 68px; background: #f7efdf; border: 2px dashed #c68f9e; color: #c68f9e; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 23px; transform: rotate(5deg);}
+.stamp span { font-family: 'Cormorant Garamond', serif; font-size: 9px; font-style: italic;}
+.letter-wrap { display: none; width: 100%; max-width: 850px; }
+.letter-wrap.show { display: block; animation: unfold .9s ease both; }
+@keyframes unfold { from { opacity: 0; transform: translateY(30px) scale(.96); } to { opacity: 1; transform: none; } }
+.intro.hide { opacity: 0; transform: scale(.9); pointer-events: none; position: absolute; }
+.letter { position: relative; padding: clamp(35px, 7vw, 70px) clamp(25px, 8vw, 85px); min-height: 650px; background: #fff7e8; border: 1px solid #dfcdb0; box-shadow: 0 20px 55px #8d79622b; background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, #c4b59b20 32px); }
+.letter:before { content: ""; position: absolute; inset: 12px; border: 1px solid #d9c6a8; pointer-events: none; }
+.letter-top { text-align: center; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; color: #b08b79; margin-bottom: 35px; }
+.poem { position: relative; z-index: 1; text-align: center; font-size: 22px; line-height: 1.65; }
+.date { color: #9d8c78; font-style: italic; font-size: 16px; }
+.poem h2 { font-family: 'Great Vibes', cursive; color: #7896b0; font-size: 48px; font-weight: 400; margin: 15px 0; }
+.placeholder { margin: 25px 0; }
+.signature { font-family: 'Great Vibes', cursive; font-size: 32px; color: #b67e91; margin-top: 35px; }
+.decoration { position: absolute; color: #d3a3ad; z-index: 0; }
+.flower { font-size: 42px; }.flower-one { top: 30px; left: 28px; }.flower-two { bottom: 35px; right: 30px; color: #9bb8d2; }
+.star { color: #d8bd6c; font-size: 30px; }.star-one { top: 95px; right: 45px; }.star-two { bottom: 110px; left: 40px; }
+.heart { font-size: 36px; }.heart-one { top: 210px; left: 38px; }.heart-two { bottom: 220px; right: 45px; color: #d9a5b2; }
+.sketch { position: absolute; bottom: 95px; font-size: 40px; color: #8ca9c2; font-style: italic; text-align: center; transform: rotate(-10deg); }.sketch small { font-size: 12px; }.sketch-left { left: 35px; }.sketch-right { right: 35px; color: #c8a66e; transform: rotate(10deg); }
+.close-letter { display: block; margin: 35px auto 0; border: 0; background: transparent; color: #9b8172; font: italic 17px 'Cormorant Garamond', serif; cursor: pointer; }
+footer { margin-top: 45px; font-size: 13px; font-style: italic; color: #a58c7b; text-align: center; }
+@media (max-width: 600px) { .music-note { top: 55px; right: 15px; } .music-note span { display: none; } .letter { min-height: auto; padding: 45px 28px; } .poem { font-size: 19px; } .poem br { display: none; } .decoration, .sketch { opacity: .45; } .scene:before { letter-spacing: .4em; } }
